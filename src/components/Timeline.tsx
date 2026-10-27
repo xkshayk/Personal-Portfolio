@@ -2,7 +2,7 @@ import { timeline } from '../data/content'
 import { useInView } from '../hooks/useInView'
 import Reveal from './Reveal'
 
-/** Experience as the January site's gradient timeline; the line draws itself the first time it's seen. */
+/** Experience as the January site's gradient timeline; the line draws itself the first time it's seen and the entries follow it. */
 const Timeline = () => {
   const { ref, inView } = useInView<HTMLOListElement>()
 
@@ -14,10 +14,14 @@ const Timeline = () => {
         </Reveal>
         <ol
           ref={ref}
-          className={`timeline reveal ${inView ? 'in' : ''} mt-11 md:mt-16 grid gap-[34px] md:grid-cols-5 md:gap-7`}
+          className={`timeline ${inView ? 'in' : ''} mt-11 md:mt-16 grid gap-[34px] md:grid-cols-5 md:gap-7`}
         >
-          {timeline.map((t) => (
-            <li key={t.org} className={`relative pl-9 md:pl-0 md:pt-[38px] ${t.future ? 'tl-future' : ''}`}>
+          {timeline.map((t, i) => (
+            <li
+              key={t.org}
+              className={`tl-item relative pl-9 md:pl-0 md:pt-[38px] ${t.future ? 'tl-future' : ''}`}
+              style={{ transitionDelay: `${250 + i * 180}ms` }}
+            >
               <span className="tl-dot" aria-hidden />
               <p className="font-mono text-[13px] text-muted">{t.when}</p>
               <h3 className="mt-2 text-[19px] font-semibold tracking-[-0.015em] leading-[1.25] text-ink">{t.org}</h3>
@@ -27,7 +31,7 @@ const Timeline = () => {
                 {t.statLabel}
               </p>
               {t.project && (
-                <a href={`#/work/${t.project}`} className="inline-block mt-3 text-[14px] text-ink border-b border-sky-400/60 hover:border-sky-400">
+                <a href={`#/work/${t.project}`} className="inline-block mt-3 text-[14px] text-ink border-b border-sky-400/60 transition-colors hover:border-sky-400">
                   Project
                 </a>
               )}

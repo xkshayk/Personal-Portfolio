@@ -24,7 +24,7 @@ const Nav = ({ solid }: { solid: boolean }) => {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
         filled ? 'bg-paper/85 backdrop-blur-md border-rule' : 'border-transparent'
       }`}
     >

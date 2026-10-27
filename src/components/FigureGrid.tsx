@@ -1,5 +1,6 @@
 import type { Figure } from '../data/content'
 import { useLightbox } from './Lightbox'
+import Reveal from './Reveal'
 
 interface Props {
   figures: Figure[]
@@ -9,29 +10,31 @@ interface Props {
   layout?: 'feature'
 }
 
-/** Captioned images; clicking one opens the group in the lightbox. */
+/** Captioned images that fade up as they're reached; clicking one opens the group in the lightbox. */
 const FigureGrid = ({ figures, columns, layout }: Props) => {
   const open = useLightbox()
   const items = figures.map((f) => ({ src: f.src, caption: f.caption }))
 
   const cell = (f: Figure, i: number, frame: string) => (
-    <figure key={f.src}>
-      <button
-        onClick={() => open(items, i)}
-        className={`group block w-full ${frame} bg-surface rounded-md overflow-hidden`}
-        aria-label={`Enlarge: ${f.caption}`}
-      >
-        <img
-          src={f.src}
-          alt={f.caption}
-          loading="lazy"
-          decoding="async"
-          style={{ objectPosition: f.position }}
-          className={`w-full h-full transition-opacity group-hover:opacity-90 ${f.fit === 'contain' ? 'object-contain p-1.5' : 'object-cover'}`}
-        />
-      </button>
-      <figcaption className="mt-2.5 text-[14px] leading-snug text-body text-center">{f.caption}</figcaption>
-    </figure>
+    <Reveal key={f.src}>
+      <figure>
+        <button
+          onClick={() => open(items, i)}
+          className={`group block w-full ${frame} bg-surface rounded-md overflow-hidden`}
+          aria-label={`Enlarge: ${f.caption}`}
+        >
+          <img
+            src={f.src}
+            alt={f.caption}
+            loading="lazy"
+            decoding="async"
+            style={{ objectPosition: f.position }}
+            className={`w-full h-full transition-opacity group-hover:opacity-90 ${f.fit === 'contain' ? 'object-contain p-1.5' : 'object-cover'}`}
+          />
+        </button>
+        <figcaption className="mt-2.5 text-[14px] leading-snug text-body text-center">{f.caption}</figcaption>
+      </figure>
+    </Reveal>
   )
 
   if (layout === 'feature' && figures.length >= 3) {

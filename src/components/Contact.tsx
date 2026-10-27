@@ -1,4 +1,5 @@
 import { EMAIL, GITHUB, LINKEDIN, RESUME_URL, contactLine } from '../data/content'
+import { scrollToTop } from '../hooks/useSmoothLinks'
 import Reveal from './Reveal'
 
 /** Closing band in the January site's blue-900 / cyan-900 gradient; shown on every page. */
@@ -10,7 +11,7 @@ const Contact = () => (
         <p className="mt-[26px] max-w-[34rem] text-[19px] text-[#cfd3dc]">{contactLine}</p>
         <a
           href={`mailto:${EMAIL}`}
-          className="inline-block mt-[30px] pb-1 text-[clamp(20px,3vw,36px)] font-medium tracking-[-0.02em] text-ink border-b-2 border-sky-400/55 [overflow-wrap:anywhere]"
+          className="inline-block mt-[30px] pb-1 text-[clamp(20px,3vw,36px)] font-medium tracking-[-0.02em] text-ink border-b-2 border-sky-400/55 transition-colors hover:border-sky-400 [overflow-wrap:anywhere]"
         >
           {EMAIL}
         </a>
@@ -34,9 +35,9 @@ const Contact = () => (
       </Reveal>
       <div className="mt-[110px] pt-[22px] border-t border-white/10 flex flex-col sm:flex-row gap-2.5 justify-between text-[14px] text-[#8a90a0]">
         <span>© {new Date().getFullYear()} Akshay Kolwalkar</span>
-        <a href="#top" className="hover:text-ink transition-colors">
+        <button onClick={scrollToTop} className="text-left hover:text-ink transition-colors">
           Back to top ↑
-        </a>
+        </button>
       </div>
     </div>
   </footer>

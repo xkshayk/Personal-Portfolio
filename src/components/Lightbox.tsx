@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 
 export interface LightboxItem {
   src: string
@@ -18,9 +18,23 @@ export const useLightbox = () => useContext(LightboxContext)
 
 export const LightboxProvider = ({ children }: { children: ReactNode }) => {
   const [state, setState] = useState<LightboxState | null>(null)
+  const [closing, setClosing] = useState(false)
+  const closeTimer = useRef<number>()
 
-  const open = useCallback((items: LightboxItem[], index: number) => setState({ items, index }), [])
-  const close = useCallback(() => setState(null), [])
+  const open = useCallback((items: LightboxItem[], index: number) => {
+    window.clearTimeout(closeTimer.current)
+    setClosing(false)
+    setState({ items, index })
+  }, [])
+  // Fade out (index.css), then unmount
+  const close = useCallback(() => {
+    setClosing(true)
+    window.clearTimeout(closeTimer.current)
+    closeTimer.current = window.setTimeout(() => {
+      setState(null)
+      setClosing(false)
+    }, 200)
+  }, [])
   const step = useCallback(
     (dir: number) =>
       setState((s) => (s ? { ...s, index: (s.index + dir + s.items.length) % s.items.length } : s)),
@@ -43,6 +57,8 @@ export const LightboxProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [state, close, step])
 
+  useEffect(() => () => window.clearTimeout(closeTimer.current), [])
+
   const item = state?.items[state.index]
 
   return (
@@ -50,7 +66,7 @@ export const LightboxProvider = ({ children }: { children: ReactNode }) => {
       {children}
       {state && item && (
         <div
-          className="fixed inset-0 z-[60] bg-black/90 flex flex-col"
+          className={`lightbox fixed inset-0 z-[60] bg-black/90 flex flex-col ${closing ? 'out' : ''}`}
           role="dialog"
           aria-modal="true"
           aria-label={item.caption}
@@ -66,10 +82,12 @@ export const LightboxProvider = ({ children }: { children: ReactNode }) => {
           </div>
 
           <div className="flex-1 min-h-0 flex items-center justify-center px-4 sm:px-16 relative">
+            {/* Keyed by source so each new photo mounts fresh and fades in */}
             {item.type === 'video' ? (
               <video
+                key={item.src}
                 src={item.src}
-                className="max-w-full max-h-full"
+                className="lightbox-media max-w-full max-h-full"
                 controls
                 autoPlay
                 playsInline
@@ -77,9 +95,10 @@ export const LightboxProvider = ({ children }: { children: ReactNode }) => {
               />
             ) : (
               <img
+                key={item.src}
                 src={item.src}
                 alt={item.caption}
-                className="max-w-full max-h-full object-contain bg-white/5"
+                className="lightbox-media max-w-full max-h-full object-contain bg-white/5"
                 onClick={(e) => e.stopPropagation()}
               />
             )}
