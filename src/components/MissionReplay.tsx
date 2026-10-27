@@ -26,7 +26,7 @@ const fmtT = (t: number) => {
   return `T+${hh}:${mm}:${ss}`
 }
 
-const MissionReplay = ({ figLabel }: { figLabel: string }) => {
+const MissionReplay = ({ figLabel }: { figLabel?: string }) => {
   const { ref, inView } = useInView<HTMLDivElement>('200px')
   const dark = useIsDark()
   const [idx, setIdx] = useState(0)
@@ -145,7 +145,7 @@ const MissionReplay = ({ figLabel }: { figLabel: string }) => {
       </dl>
 
       <figcaption className="border-t border-rule px-3 sm:px-4 py-3 text-[14px] text-muted">
-        <span className="font-mono text-ink mr-2">{figLabel}</span>
+        {figLabel && <span className="font-mono text-ink mr-2">{figLabel}</span>}
         Default 6,000 s mission from the Simulink model (10 ms step, 600,001 states; shown every 10 s). Pointing error is
         the angle between the true attitude and the commanded nadir attitude, on a log scale. It starts at 96° while
         tumbling and settles under 1° for the last ~14 minutes.

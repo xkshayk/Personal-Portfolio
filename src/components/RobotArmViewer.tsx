@@ -4,7 +4,7 @@ import { useIsDark } from '../hooks/useIsDark'
 const RobotArmScene = lazy(() => import('./RobotArmScene'))
 
 /** Click-to-load wrapper: the GLB is large, so nothing is fetched until asked for. */
-const RobotArmViewer = ({ figLabel }: { figLabel: string }) => {
+const RobotArmViewer = ({ figLabel }: { figLabel?: string }) => {
   const [load, setLoad] = useState(false)
   const dark = useIsDark()
 
@@ -28,7 +28,7 @@ const RobotArmViewer = ({ figLabel }: { figLabel: string }) => {
         )}
       </div>
       <figcaption className="border-t border-rule px-3 sm:px-4 py-3 text-[14px] text-muted">
-        <span className="font-mono text-ink mr-2">{figLabel}</span>
+        {figLabel && <span className="font-mono text-ink mr-2">{figLabel}</span>}
         The full SolidWorks assembly, exported to glTF.
       </figcaption>
     </figure>

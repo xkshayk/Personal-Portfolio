@@ -47,7 +47,7 @@ const CubeSatView = ({ q, qDes, dark }: Props) => {
       {/* Commanded (desired) attitude: outline only */}
       <group quaternion={target}>
         <lineSegments geometry={edges} scale={1.06}>
-          <lineBasicMaterial color={dark ? '#f5803e' : '#e8590c'} />
+          <lineBasicMaterial color={dark ? '#22d3ee' : '#0891b2'} />
         </lineSegments>
       </group>
 

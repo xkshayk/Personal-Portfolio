@@ -1,7 +1,7 @@
 // All site copy lives here. Edit text/images in this file; components only handle layout.
 // Image paths point at /public/media (web-optimised copies of the originals in /public).
 
-export const RESUME_URL = '/Akshay_Kolwalkar_Resume.pdf'
+export const RESUME_URL = '/Akshay%20Kolwalkar%20Resume%20Technical.pdf'
 export const EMAIL = 'akshay.kolwalkar@mail.utoronto.ca'
 export const LINKEDIN = 'https://linkedin.com/in/akshay-kolwalkar'
 export const GITHUB = 'https://github.com/xkshayk'
@@ -11,265 +11,295 @@ export interface Figure {
   caption: string
   /** 'contain' for screenshots/plots that must not be cropped */
   fit?: 'cover' | 'contain'
+  /** CSS object-position for cropped images */
+  position?: string
 }
 
-export interface Experience {
-  id: string
-  org: string
-  orgShort?: string
-  role: string
-  dates: string
-  location: string
-  summary: string
-  bullets: string[]
-  stack: string[]
-  /** id of the matching case study further down the page */
-  caseStudy?: string
-  /** small labelled numbers shown beside the entry */
-  results?: { value: string; label: string }[]
-}
-
-export const highlights = [
-  { value: '23%', label: 'faster simulated lap times', where: 'LARRI · F1TENTH', href: '#case-f1tenth' },
-  { value: '85%', label: 'fewer simulated collisions', where: 'LARRI · SAC policy', href: '#case-f1tenth' },
-  { value: '0.62°', label: 'final pointing error, 6,000 s mission', where: 'UTAT · ADCS sim', href: '#case-adcs' },
-  { value: '2', label: 'awards out of 140 participants', where: 'NASA Space Apps Toronto', href: '#case-neoscope' },
+/** The intro sentence; segments with an href render as gradient links */
+export const intro: { text: string; href?: string }[] = [
+  { text: 'I’m a Mechanical Engineering student at the University of Toronto. I work on autonomous race cars at ' },
+  { text: 'LARRI', href: '#/work/f1tenth' },
+  { text: ', satellite attitude control at ' },
+  { text: 'UTAT', href: '#/work/adcs' },
+  { text: ' and race-car aerodynamics at ' },
+  { text: 'UTFR', href: '#experience' },
+  { text: '.' },
 ]
 
-export const experience: Experience[] = [
+export const introFacts = ['Graduating May 2028', 'Looking for US internships in aerospace, motorsport and autonomous systems']
+
+export const about = [
+  'I got into engineering through aerodynamics and competition, and I hope to combine the two in a career I love, developing fighter jets, or at an F1 team.',
+  'My dream would be fighter jet test pilot. Flying beyond Mach 2 at 6 am, then sitting down for lunch with incredible engineers to discuss improvements, it wouldn’t feel like a job at all.',
+]
+
+export const contactLine = 'I’d love feedback on any of these projects, or just to talk about them.'
+
+export interface TimelineEntry {
+  when: string
+  org: string
+  role: string
+  /** large mono figure above the label */
+  stat?: string
+  statLabel: string
+  /** slug of the matching project page */
+  project?: string
+  future?: boolean
+}
+
+export const timeline: TimelineEntry[] = [
   {
-    id: 'larri',
-    org: 'Louisville Automation and Robotics Research Institute',
-    orgShort: 'LARRI',
-    role: 'Student Researcher',
-    dates: 'Aug 2025 – Present',
-    location: 'Louisville, KY',
-    summary:
-      'Autonomous racing research with Dr. Sabur Baidya, building toward the 2027 F1TENTH competition.',
-    bullets: [
-      'Improved **simulated lap times by 23%** over the previous year’s autonomous model through autonomous-driving algorithm development.',
-      'Reduced **simulated collision rate by 85%** with Soft Actor-Critic (SAC) policies in PyTorch and Gym, evaluated in AutoDRIVE 3D simulation.',
-      'Support an **NVIDIA Jetson NX** race-car platform with ROS 2, RViz and Docker: simulation, vehicle-state visualisation and environment setup for policy evaluation.',
-    ],
-    stack: ['PyTorch', 'Gym', 'SAC', 'ROS 2', 'RViz', 'Docker', 'AutoDRIVE', 'Jetson NX'],
-    caseStudy: 'case-f1tenth',
+    when: 'May 2025 – now',
+    org: 'UTAT Space Systems',
+    role: 'Attitude Determination & Control',
+    stat: '0.62°',
+    statLabel: 'final pointing error, 6,000 s mission',
+    project: 'adcs',
   },
   {
-    id: 'ge',
+    when: 'Jun – Aug 2025',
     org: 'GE Appliances',
     role: 'Manufacturing Production Intern',
-    dates: 'Jun 2025 – Aug 2025',
-    location: 'Louisville, KY',
-    summary:
-      'Worked multiple positions on the production floor, then used a year of plant data to propose process, quality and maintenance changes to the area’s manufacturing engineers.',
-    bullets: [
-      'Analysed **12 months of plant performance data** and proposed assembly-process designs projected to **increase units produced by 6%**.',
-      'Developed production-quality recommendations with a **projected 16% reduction in defect rate**, presented to area manufacturing engineers for technical review.',
-      'Proposed equipment-maintenance improvements estimated to **cut routine maintenance time by 12%**, drawing on hands-on operation and maintenance experience.',
-    ],
-    stack: ['Plant data analysis', 'Process design', 'Quality', 'Maintenance'],
-    results: [
-      { value: '+6%', label: 'units produced (projected)' },
-      { value: '−16%', label: 'defect rate (projected)' },
-      { value: '−12%', label: 'maintenance time (est.)' },
-    ],
+    stat: '+6% · −16%',
+    statLabel: 'units produced, defect rate (projected)',
   },
   {
-    id: 'utat',
-    org: 'University of Toronto Aerospace Team, Space Systems',
-    orgShort: 'UTAT',
-    role: 'Attitude Determination & Control Systems',
-    dates: 'May 2025 – Present',
-    location: 'Toronto, ON',
-    summary:
-      'Building a MATLAB/Simulink simulator to test how the FINCH CubeSat points itself.',
-    bullets: [
-      'Developed a **MATLAB/Simulink CubeSat ADCS simulator** integrating orbit dynamics, sensors, attitude estimation and control, with **4 reaction wheels and 3 magnetorquers**, quaternion kinematics and modelled actuator limits.',
-      'Executed a **6,000-second mission with 600,001 states**; corrected star-tracker noise orientation and verified quaternion normalisation, angular-momentum conservation and timestep stability with regression diagnostics.',
-      'Built a **TypeScript/Three.js telemetry replay** preserving epochs, mode events and delivered actuator torque; passes **15 unit tests and 10 desktop/mobile interaction tests** on exported MATLAB data.',
-    ],
-    stack: ['MATLAB', 'Simulink', 'TypeScript', 'Three.js', 'SpiceyPy', 'STK 12'],
-    caseStudy: 'case-adcs',
+    when: 'Aug 2025 – now',
+    org: 'LARRI',
+    role: 'Student Researcher, autonomous racing',
+    stat: '−23%',
+    statLabel: 'simulated lap time',
+    project: 'f1tenth',
   },
   {
-    id: 'utfr',
-    org: 'University of Toronto Formula Racing',
-    orgShort: 'UTFR',
-    role: 'Aerodynamics & Vehicle Dynamics Team Member',
-    dates: 'Dec 2025 – Present',
-    location: 'Toronto, ON',
-    summary: 'Part of the aero and vehicle dynamics groups on the UT27 car, from wing and undertray studies to the driver-in-the-loop simulator.',
-    bullets: [
-      'Contribute to UT27 aerodynamics discussions across **front wing, undertray and rear wing**, using team CATIA and STAR-CCM+ studies to assess downforce, drag and aero balance.',
-      'Support technical review of **mesh-independence and flap-angle studies** across straight-line and cornering conditions, informing aero-package refinement and simulation reliability.',
-      'Contribute to the UT27 **driver-in-the-loop (DiL) simulator** on **VI-Grade DriveSim and rFpro**, integrating Simulink powertrain models and **UM14+ tyres**, and correcting steering-torque and tyre-fit terms (Mz vs camber, QCZ1) flagged in driver feedback and FRF/slalom comparisons.',    ],
-    stack: ['CATIA', 'STAR-CCM+', 'CFD', 'Simulink', 'VI-Grade DriveSim', 'rFpro'],
+    when: 'Dec 2025 – now',
+    org: 'UTFR',
+    role: 'Aerodynamics & Vehicle Dynamics',
+    statLabel: 'UT27 wing and undertray CFD, and the driver-in-the-loop simulator',
+  },
+  {
+    when: 'May 2028',
+    org: 'University of Toronto',
+    role: 'BASc Mechanical Engineering + PEY Co-op',
+    statLabel: 'Graduation. Minors in Robotics & Mechatronics and Engineering Business',
+    future: true,
   },
 ]
 
-export interface CaseStudy {
-  id: string
+export interface Project {
+  /** URL is #/work/<slug>; the old #case-<slug> links redirect here */
+  slug: string
   title: string
-  context: string
-  dates: string
-  intro: string[]
-  /** short label/value facts shown in the side column */
-  facts: { label: string; value: string }[]
-  stack: string[]
+  /** short line on the tile */
+  meta: string
+  /** eyebrow on the project page */
+  when: string
+  subtitle: string
+  tileResult: string
+  tile: { src: string; position?: string; light?: boolean; big?: boolean }
+  body: string
+  stats: { value: string; label: string }[]
+  builtWith: string
   figures: Figure[]
-  /** optional extra block rendered by the CaseStudies component */
+  /** 2 keeps the figures in two columns on wide screens; by default three or more go three across */
+  figureColumns?: 2
+  /** first figure large on the left, the next two stacked beside it, the rest full width */
+  figureLayout?: 'feature'
+  /** optional interactive block rendered above the figures */
   special?: 'adcs-replay' | 'f1tenth-results' | 'robot-arm-3d'
-  sub?: { title: string; body: string; figures: Figure[] }
   note?: string
+  sub?: { title: string; body: string; figures: Figure[] }
 }
 
-export const caseStudies: CaseStudy[] = [
+export const projects: Project[] = [
   {
-    id: 'case-f1tenth',
-    title: 'Teaching a 1/10-scale race car to drive itself',
-    context: 'LARRI · F1TENTH autonomous racing',
-    dates: '2025 – now',
-    intro: [
-      'F1TENTH cars are 1/10-scale race cars with a LiDAR, an IMU and an NVIDIA Jetson on board. Everything has to be autonomous, and everything has to run in a competition-mandated Docker container.',
-      'My work is the driving policy. I train Soft Actor-Critic agents in PyTorch against a Gym interface, evaluate them in the AutoDRIVE 3D simulator, and visualise vehicle state in RViz over ROS 2. Faster laps and fewer crashes pull against each other, so most of the work is getting the policy to find pace without taking on risk.',
+    slug: 'f1tenth',
+    title: 'F1TENTH Autonomous Racing',
+    meta: 'LARRI · 2025–now',
+    when: '2025 – now · Louisville',
+    subtitle: 'Reinforcement learning for a 1/10-scale autonomous race car',
+    tileResult: '23% faster laps and 85% fewer collisions in simulation, with reinforcement-learning driving policies',
+    tile: { src: '/media/f1tenth-car.webp', position: '50% 48%', big: true },
+    body:
+      'F1TENTH cars are 1/10-scale race cars with a LiDAR, an IMU and an NVIDIA Jetson on board, and everything has to run autonomously inside a competition Docker container. I train Soft Actor-Critic driving policies in PyTorch, evaluate them in the AutoDRIVE simulator and watch the vehicle state in RViz over ROS 2. Most of the work is finding lap time without adding crashes.',
+    stats: [
+      { value: '−23%', label: 'simulated lap time' },
+      { value: '−85%', label: 'simulated collisions' },
+      { value: 'Jetson NX', label: 'on-board compute' },
+      { value: '2027', label: 'F1TENTH competition' },
     ],
-    facts: [
-      { label: 'Simulated lap time', value: '−23% vs last year' },
-      { label: 'Simulated collision rate', value: '−85%' },
-      { label: 'Compute', value: 'NVIDIA Jetson NX' },
-      { label: 'Target', value: 'F1TENTH 2027' },
-    ],
-    stack: ['PyTorch', 'SAC', 'Gym', 'ROS 2', 'RViz', 'Docker', 'AutoDRIVE'],
+    builtWith: 'PyTorch, Gym, ROS 2, RViz, Docker and AutoDRIVE',
     special: 'f1tenth-results',
     figures: [
-      { src: '/media/f1tenth-car.webp', caption: 'The research car on the bench, with a Hokuyo LiDAR and the Jetson compute stack.' },
-      { src: '/media/f1tenth-autodrive.webp', caption: 'AutoDRIVE simulator with LiDAR rays visible, where policies are trained and evaluated.', fit: 'contain' },
+      { src: '/media/f1tenth-car.webp', caption: 'The research car, with a Hokuyo LiDAR and the Jetson compute stack' },
+      { src: '/media/f1tenth-autodrive.webp', caption: 'Policies are trained and evaluated in the AutoDRIVE simulator', fit: 'contain' },
     ],
   },
   {
-    id: 'case-adcs',
-    title: 'A CubeSat attitude simulator, end to end',
-    context: 'UTAT Space Systems · FINCH mission',
-    dates: '2025 – now',
-    intro: [
-      'FINCH was UTAT’s 3U CubeSat for hyperspectral imaging of crop residue. Before anyone trusts flight software, the team needs a model of how the spacecraft actually turns: orbit, sensors, estimator, controller and actuators, all in one closed loop.',
-      'I built that loop in MATLAB/Simulink. It propagates a 500 km, 51.6° orbit with J2, samples a star tracker, fine sun sensor, magnetometer, IMU and GNSS at their own rates, and drives four pyramid-mounted reaction wheels and three magnetorquers through detumble, coarse and fine pointing modes, with torque, momentum and dipole limits enforced.',
-      'Below is the real exported run, not an animation I made up. Scrub through it: the solid box is the true attitude and the outline is where the controller is trying to point.',
-      'FINCH isn’t Utat’s current mission anymore, as we’ve transitioned to the Canadian Space Agency’s 2026 CUBICS initiative, but the simulator is still useful for testing new control algorithms and for training new team members on how to use the ADCS.',
+    slug: 'adcs',
+    title: 'CubeSat Attitude Simulator',
+    meta: 'UTAT · 2025–now',
+    when: '2025 – now · Toronto',
+    subtitle: 'UTAT Space Systems · FINCH mission',
+    tileResult: '0.62° final pointing error',
+    tile: { src: '/media/adcs-web-replay.webp', position: '58% 50%' },
+    body:
+      'Before anyone trusts flight software, the team needs a model of how the spacecraft turns. I built that closed loop in MATLAB/Simulink: orbit, sensors, estimator, controller, four reaction wheels and three magnetorquers, with their torque and momentum limits. The replay below is the exported 6,000-second run, and you can scrub through it to watch the pointing error fall from 96° to under 1°.',
+    stats: [
+      { value: '0.62°', label: 'final pointing error' },
+      { value: '96.2°', label: 'starting error' },
+      { value: '0.081°/s', label: 'final body rate' },
+      { value: '122 RPM', label: 'peak wheel speed' },
     ],
-    facts: [
-      { label: 'Initial pointing error', value: '96.2°' },
-      { label: 'Final pointing error', value: '0.62°' },
-      { label: 'Max error, final 60 s', value: '0.71°' },
-      { label: 'Final body rate', value: '0.081 °/s' },
-      { label: 'Quaternion norm drift', value: '2.2 × 10⁻¹⁶' },
-      { label: 'Peak wheel speed', value: '122 RPM (2% of limit)' },
-    ],
-    stack: ['MATLAB', 'Simulink', 'Quaternions', 'TypeScript', 'Three.js'],
+    builtWith: 'MATLAB, Simulink, TypeScript and Three.js',
     special: 'adcs-replay',
     figures: [
-      { src: '/media/adcs-web-replay.webp', caption: 'Telemetry replay I wrote in TypeScript/Three.js, playing back the same 6,000 s MATLAB export.', fit: 'contain' },
-      { src: '/media/adcs-wheels-control.webp', caption: 'Wheel momentum, reaction-wheel torque, magnetorquer dipole and per-wheel torque across the mission.', fit: 'contain' },
-      { src: '/media/adcs-rates.webp', caption: 'Body rates through detumble and pointing.', fit: 'contain' },
+      { src: '/media/adcs-web-replay.webp', caption: 'Telemetry replay in TypeScript/Three.js, playing the same export', fit: 'contain' },
+      { src: '/media/adcs-wheels-control.webp', caption: 'Wheel momentum, torque and magnetorquer dipole across the mission', fit: 'contain' },
+      { src: '/media/adcs-rates.webp', caption: 'Body rates through detumble and pointing', fit: 'contain' },
     ],
-    note: 'Star-tracker availability in this default scenario is low (0.35%), and the mode logic switches more often than it should. Both are next on my list.',
+    note: 'star-tracker availability in this default scenario is low (0.35%), and the mode logic switches more often than it should.',
     sub: {
-      title: 'Also on the team: attitude planning for FINCH',
-      body: 'I also wrote an attitude planning package in Python. It uses NASA SPICE (SpiceyPy, DE440 kernels, J2000 frame) to generate scalar-first quaternion profiles for two modes, sun-pointing for power and target tracking for crop imaging, with mode-switching logic constrained by battery state, slew rate and sensor exclusion zones. The output is STK attitude files the team can load directly.',
+      title: 'Attitude planning for FINCH',
+      body: 'I also wrote a Python attitude planner on NASA SPICE (SpiceyPy, DE440) that generates sun-pointing and target-tracking quaternion profiles. It switches modes based on battery state, slew rate and sensor exclusion zones, and its output loads straight into STK.',
       figures: [
-        { src: '/media/finch-orbit.webp', caption: 'Generated attitude profile loaded into STK 12.', fit: 'contain' },
-        { src: '/media/finch-cubesat.webp', caption: 'FINCH 3U CubeSat assembly.', fit: 'contain' },
+        { src: '/media/finch-orbit.webp', caption: 'Generated attitude profile in STK 12', fit: 'contain' },
+        { src: '/media/finch-cubesat.webp', caption: 'FINCH 3U CubeSat assembly', fit: 'contain' },
       ],
     },
   },
   {
-    id: 'case-neoscope',
-    title: 'NEOScope: asteroid impacts you can play with',
-    context: 'NASA Space Apps Toronto · Local Impact & Most Inspirational awards',
-    dates: 'Oct 2025',
-    intro: [
-      'Two days, one teammate, and NASA’s small-body databases. NEOScope lets you pick a near-Earth object, see its orbit in 3D, simulate what happens if it hits, and try mitigation strategies like laser deflection.',
-      'My part: I processed 40,000+ NEO records with NumPy and pandas, modelled 40 asteroid orbits with Keplerian mechanics, and used atmospheric-entry calculations for impact effects. I also integrated the React/Three.js front end with a Python/Flask backend that pulls from NASA’s Small-Body Database and Sentry APIs.',
+    slug: 'neoscope',
+    title: 'NASA Space Apps Hackathon Winner',
+    meta: 'Oct 2025',
+    when: 'Oct 2025 · Toronto',
+    subtitle: 'NEOScope · Local Impact and Most Inspirational awards',
+    tileResult: '2 awards, 140 participants',
+    tile: { src: '/media/neoscope-awards.webp', position: '50% 40%' },
+    body:
+      'My teammate and I built NEOScope in two days at NASA Space Apps Toronto. You pick a near-Earth asteroid, see its orbit in 3D, simulate an impact and try deflection strategies. I processed NASA’s asteroid records with NumPy and pandas, modelled the orbits with Keplerian mechanics, and connected our React/Three.js front end to a Flask backend that pulls from NASA’s SBDB and Sentry APIs.',
+    stats: [
+      { value: '2', label: 'days to build' },
+      { value: '40,000+', label: 'NEO records' },
+      { value: '40', label: 'orbits modelled' },
+      { value: '140', label: 'participants' },
     ],
-    facts: [
-      { label: 'Built in', value: '2 days' },
-      { label: 'NEO records processed', value: '40,000+' },
-      { label: 'Orbits modelled', value: '40' },
-      { label: 'Awards', value: 'Local Impact, Most Inspirational' },
-      { label: 'Participants', value: '140 in person' },
-    ],
-    stack: ['Python', 'Flask', 'NumPy', 'pandas', 'React', 'Three.js', 'NASA SBDB / Sentry'],
+    builtWith: 'Python, Flask, NumPy, pandas, React, Three.js and NASA’s SBDB and Sentry APIs',
+    figureLayout: 'feature',
     figures: [
-      { src: '/media/neoscope-orbits.webp', caption: '3D view of the 40 modelled asteroid orbits.', fit: 'contain' },
-      { src: '/media/neoscope-impact.webp', caption: 'Impact simulation over Toronto: entry velocity, impact energy and equivalent earthquake magnitude.', fit: 'contain' },
-      { src: '/media/laser-deflection.webp', caption: 'Mitigation mode: laser deflection pushes the asteroid onto a new trajectory.', fit: 'contain' },
-      { src: '/media/neoscope-awards.webp', caption: 'With my teammate and both awards at the Bombardier Centre hangar.' },
+      { src: '/media/neoscope-awards.webp', caption: 'With my teammate and both awards at the Bombardier Centre hangar', position: '50% 62%' },
+      { src: '/media/neoscope-orbits.webp', caption: 'The 40 modelled asteroid orbits' },
+      { src: '/media/neoscope-impact.webp', caption: 'Impact simulation over Toronto' },
+      { src: '/media/laser-deflection.webp', caption: 'Laser deflection pushing an asteroid onto a new path' },
     ],
   },
   {
-    id: 'case-arm',
-    title: 'Robotic camera arm for independent filmmakers',
-    context: 'Team design project',
-    dates: '',
-    intro: [
-      'The brief: a multi-axis camera arm that matches pro-grade specs for reach, payload, speed and precision while staying light, modular and affordable for a solo cinematographer.',
-      'I owned the end effector, a compact two-axis pan-tilt head, and the materials and component selection for the full arm. That meant aluminium and carbon-fibre members to keep inertia down, and sizing stepper motors and gearing against the estimated loads so the camera could be oriented quickly and precisely.',
+    slug: 'pneumatic',
+    title: 'Pneumatic Engine Machining',
+    meta: '2026',
+    when: '2026 · Machining certificate',
+    subtitle: 'Main project of my machining certificate',
+    tileResult: 'Lathe, mill and drill press',
+    tile: { src: '/media/pneumatic-lathe.webp', position: '50% 30%' },
+    body:
+      'Most of my engineering happens in simulation, so this one was different. I machined a pneumatic engine on a manual lathe, a milling machine and a drill press, working from 2D part drawings with GD&T callouts and step-by-step process plans. A piston that is slightly oversized binds in its bore and one that is undersized leaks, so I checked every part against its drawing tolerances before assembly.',
+    stats: [
+      { value: '3', label: 'machines' },
+      { value: '8', label: 'piston process steps' },
+      { value: '3', label: 'flywheel process steps' },
+      { value: '4', label: 'decimal places on the lathe DRO' },
     ],
-    facts: [
-      { label: 'Camera payload', value: '~1 kg+' },
-      { label: 'Positional accuracy', value: '±0.5 mm (design)' },
-      { label: 'My part', value: 'End effector, materials, motors' },
+    builtWith: 'a manual lathe, a milling machine and a drill press, from GD&T drawings',
+    figureColumns: 2,
+    figures: [
+      { src: '/media/pneumatic-engine.webp', caption: 'The finished engine', fit: 'contain' },
+      { src: '/media/pneumatic-engine-drawings.webp', caption: 'The engine on its part drawings', fit: 'contain' },
+      { src: '/media/pneumatic-process-plan.webp', caption: 'The whiteboard process plan, with spindle speeds of 772, 488 and 200 RPM', fit: 'contain' },
+      { src: '/media/pneumatic-lathe.webp', caption: 'Turning on the lathe', fit: 'contain' },
     ],
-    stack: ['SolidWorks', 'Motor & gear sizing', 'Material selection'],
+  },
+  {
+    slug: 'arm',
+    title: 'Robotic Camera Arm',
+    meta: 'Team design project',
+    when: 'Team design project',
+    subtitle: 'A multi-axis camera arm for solo filmmakers',
+    tileResult: 'Pan-tilt end effector',
+    tile: { src: '/media/arm-assembly.webp', light: true },
+    body:
+      'Our team designed a camera arm that matches professional specs for reach, payload, speed and precision while staying light and affordable for a solo cinematographer. I owned the two-axis pan-tilt end effector and the material and component selection for the whole arm: aluminium and carbon-fibre members to keep inertia down, and stepper motors and gearing sized against the estimated loads.',
+    stats: [
+      { value: '~1 kg', label: 'camera payload' },
+      { value: '±0.5 mm', label: 'design accuracy' },
+      { value: '2-axis', label: 'pan-tilt end effector' },
+    ],
+    builtWith: 'SolidWorks, with motor, gear and material sizing by hand',
     special: 'robot-arm-3d',
     figures: [
-      { src: '/media/arm-exploded-bom.webp', caption: 'Exploded view with bill of materials.', fit: 'contain' },
-      { src: '/media/arm-project-mgmt.webp', caption: 'Project management: schedule and task tracking.', fit: 'contain' },
+      { src: '/media/arm-exploded-bom.webp', caption: 'Exploded view with bill of materials', fit: 'contain' },
+      { src: '/media/arm-project-mgmt.webp', caption: 'Schedule and task tracking', fit: 'contain' },
     ],
   },
   {
-    id: 'case-prosthetic',
-    title: 'Variable-stiffness prosthetic leg',
-    context: 'Design & prototype',
-    dates: '',
-    intro: [
-      'I added variable-stiffness actuators to a prosthetic leg design so its tension can be adjusted, while cutting weight and cost compared with market alternatives.',
-      'I started from gait biomechanics research, modelled and simulated the design in Onshape, then built and tested a prototype under simulated walking loads.',
+    slug: 'prosthetic',
+    title: 'Variable-Stiffness Prosthetic Leg',
+    meta: 'LARRI · 2025',
+    when: 'Summer 2025 · LARRI',
+    subtitle: 'Research with Dr. Alireza Tofangchi',
+    tileResult: 'Stiffness adjustable from 0.7 to 4.4 lbf',
+    tile: { src: '/media/prosthetic-prototype.webp' },
+    body:
+      'Most affordable prosthetic knees have one fixed stiffness, and the hydraulic ones that adapt cost tens of thousands of dollars. With Dr. Alireza Tofangchi, I worked on a passive variable-stiffness actuator that changes the spring geometry to change the stiffness the user feels. I modelled the spring force across angles in MATLAB, designed the parts in Onshape, and built and tested the prototypes.',
+    stats: [
+      { value: '0.7–4.4 lbf', label: 'adjustable range' },
+      { value: '5', label: 'spring setups tested' },
     ],
-    facts: [{ label: 'Adjustable stiffness range', value: '0.7 – 4.4 lbf' }],
-    stack: ['Onshape', 'Prototyping', 'Biomechanics'],
+    builtWith: 'MATLAB and Onshape',
     figures: [
-      { src: '/media/prosthetic-prototype.webp', caption: 'Prototype.', fit: 'contain' },
-      { src: '/media/prosthetic-spring-angles.webp', caption: 'Spring angles tested.', fit: 'contain' },
-      { src: '/media/prosthetic-force-results.webp', caption: 'Force at constant displacement for each spring setup.', fit: 'contain' },
+      { src: '/media/prosthetic-prototype.webp', caption: 'Two prototype versions', fit: 'contain' },
+      { src: '/media/prosthetic-spring-angles.webp', caption: 'Spring angles tested', fit: 'contain' },
+      { src: '/media/prosthetic-force-results.webp', caption: 'Force at constant displacement for each spring setup', fit: 'contain' },
     ],
   },
 ]
 
-export const skills = [
-  { group: 'Design & analysis', items: ['SolidWorks (CSWA)', 'MATLAB', 'Simulink', 'STK 12', 'SPICE / SpiceyPy', 'CATIA', 'STAR-CCM+', 'VI-Grade DriveSim', 'rFpro', 'Machining certificate'] },
-  { group: 'Programming & data', items: ['Python', 'C++', 'TypeScript', 'PyTorch', 'NumPy', 'pandas', 'Docker', 'Regression testing'] },
-  { group: 'Robotics & controls', items: ['ROS 2', 'RViz', 'AutoDRIVE', 'Gym', 'Jetson NX', 'SAC reinforcement learning', 'Attitude estimation'] },
+/** Photo strip under About; size is the image's pixel size, so the strip can lay out before the images load */
+export const photos: (Figure & { size: [number, number] })[] = [
+  { src: '/media/photo-f117.webp', caption: 'F-117 Nighthawk', size: [1440, 1080] },
+  { src: '/media/photo-space-center-houston.webp', caption: 'Saturn V, Space Center Houston', size: [1600, 1200] },
+  { src: '/media/photo-aps111.webp', caption: 'APS111 design team', size: [1600, 1200] },
+  { src: '/media/photo-hosa-ilc.webp', caption: 'HOSA ILC, Houston 2024', size: [1170, 1539] },
+  { src: '/media/photo-vex-team.webp', caption: 'VEX Robotics team', size: [1200, 629] },
+  { src: '/media/photo-cna-training.webp', caption: 'CNA training, Norton Healthcare', size: [1050, 1400] },
 ]
 
-export const coursework =
-  'Fluid Mechanics I, Thermodynamics, Heat & Mass Transfer, Kinematics & Dynamics of Machines, Mechanics of Solids I–II, Numerical Analysis & Computational Methods, Manufacturing Engineering'
-
-export const timeline = [
-  { year: '2006', text: 'Born' },
-  { year: '2013', text: 'Wanted to be Messi' },
-  { year: '2019', text: 'Wanted to be Kevin Durant' },
-  { year: '2025', text: 'Want to fly jets' },
-]
-
-export const photos: (Figure & { type?: 'video' })[] = [
-  { src: '/media/photo-aps111.webp', caption: 'APS111 team project' },
-  { src: '/media/photo-sr71.webp', caption: 'SR-71 Blackbird (with a cameo from my mom)' },
-  { src: '/media/photo-space-center-houston.webp', caption: 'Space Center Houston' },
-  { src: '/media/photo-f117.webp', caption: 'F-117 Nighthawk' },
-  { src: '/media/photo-vex-team.webp', caption: 'VEX robotics team' },
-  { src: '/VEX Team Demonstration.MP4', caption: 'VEX robot demo', type: 'video' },
-  { src: '/media/photo-hosa-ilc.webp', caption: 'HOSA International Leadership Conference, Houston 2024' },
-  { src: '/media/photo-cna-training.webp', caption: 'CNA training at Norton Healthcare' },
-  { src: '/media/photo-test-vitals.webp', caption: 'Test vitals' },
+export const testimonials = [
+  {
+    quality: 'Work ethic',
+    name: 'Dr. Alireza Tofangchi',
+    role: 'Research Supervisor, LARRI',
+    quote:
+      'Akshay worked hard and fast on our prosthetic leg project, building and testing prototypes in quick succession without losing his attention to detail. He was very open to feedback, and he put my recommendations into practice quickly and effectively.',
+  },
+  {
+    quality: 'Innovation',
+    name: 'Hashim Zaman',
+    role: 'Research Supervisor',
+    quote:
+      'Akshay showed strong initiative throughout his work as a research assistant studying LLMs. He led the creative direction of our development and introduced novel methods that significantly improved our progress.',
+  },
+  {
+    quality: 'Leadership & teamwork',
+    name: 'Angelina Fernandes',
+    role: 'Extracurricular Project Team Member',
+    quote:
+      'Akshay is a great leader. He supports team members who struggle with their tasks and clarifies any confusion they have. When two members were assigned the objectives and constraints for our project report, Akshay helped the other member with his section even though he didn’t have to.',
+  },
+  {
+    quality: 'Research & reliability',
+    name: 'Course Project Team Member',
+    role: 'University of Toronto',
+    quote:
+      'You did a great job researching and producing quality work for the team. Your work on our project requirements and measures of success showed your ability to gather relevant, well-organized information, which strengthened the team’s argument. You consistently met deadlines and set a strong example for the rest of the team.',
+  },
 ]

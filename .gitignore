@@ -29,3 +29,12 @@ dist-ssr
 # Cover letters: personal letters and generated PDFs stay local
 cover-letters/letters/
 cover-letters/output/
+
+# Event prep guides: personal, stay local
+event-prep/
+
+# Resume PDFs (the Manufacturing one is private); the site serves its copy from public/
+resume/
+
+# Redesign mockups and plan, local only
+redesign/

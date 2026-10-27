@@ -1,46 +1,70 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import Experience from './components/Experience'
-import CaseStudies from './components/CaseStudies'
-import Skills from './components/Skills'
+import Intro from './components/Intro'
+import Projects from './components/Projects'
+import Timeline from './components/Timeline'
 import About from './components/About'
-import Footer from './components/Footer'
+import Character from './components/Character'
+import Contact from './components/Contact'
+import ProjectPage from './components/ProjectPage'
 import { LightboxProvider } from './components/Lightbox'
+import { projects } from './data/content'
+
+const useHash = () => {
+  const [hash, setHash] = useState(() => window.location.hash)
+  useEffect(() => {
+    const onChange = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', onChange)
+    return () => window.removeEventListener('hashchange', onChange)
+  }, [])
+  return hash
+}
 
 function App() {
-  // index.html already applied the saved/system theme before paint; start from that
-  const [darkMode, setDarkMode] = useState(() => document.documentElement.classList.contains('dark'))
+  // Project pages live at #/work/<slug>; hash routes need no server rewrites on GitHub Pages
+  const hash = useHash()
+  const slug = hash.match(/^#\/work\/([\w-]+)/)?.[1]
+  const project = slug ? projects.find((p) => p.slug === slug) : undefined
+  const wasProject = useRef(false)
+
+  // Links to the old one-page case studies (#case-neoscope etc.) open the new project pages
+  useEffect(() => {
+    const legacy = hash.match(/^#case-([\w-]+)$/)
+    if (legacy) window.location.replace(`#/work/${legacy[1]}`)
+  }, [hash])
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', darkMode)
-  }, [darkMode])
-
-  const toggleDarkMode = () => {
-    setDarkMode((d) => {
-      try {
-        localStorage.setItem('darkMode', String(!d))
-      } catch {
-        // storage blocked (private mode): theme just won't persist
-      }
-      return !d
-    })
-  }
+    document.title = project ? `Akshay Kolwalkar | ${project.title}` : 'Akshay Kolwalkar | Engineering Portfolio'
+    const section = hash.length > 1 && !hash.startsWith('#/') ? document.getElementById(hash.slice(1)) : null
+    if (project) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+    // The home sections only exist after this render, so jump to them here
+    else if (section) section.scrollIntoView()
+    else if (wasProject.current) document.getElementById('work')?.scrollIntoView({ behavior: 'instant' as ScrollBehavior })
+    wasProject.current = !!project
+  }, [project, hash])
 
   return (
     <LightboxProvider>
-      <a href="#experience" className="sr-only focus:not-sr-only focus:absolute focus:z-[70] focus:m-2 focus:px-3 focus:py-2 focus:bg-ink focus:text-paper">
+      <a href="#work" className="sr-only focus:not-sr-only focus:absolute focus:z-[70] focus:m-2 focus:px-3 focus:py-2 focus:bg-ink focus:text-paper">
         Skip to content
       </a>
-      <Nav darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+      <Nav solid={!!project} />
       <main>
-        <Hero />
-        <Experience />
-        <CaseStudies />
-        <Skills />
-        <About />
+        {project ? (
+          <ProjectPage key={project.slug} project={project} />
+        ) : (
+          <>
+            <Hero />
+            <Intro />
+            <Projects />
+            <Timeline />
+            <About />
+            <Character />
+          </>
+        )}
       </main>
-      <Footer />
+      <Contact />
     </LightboxProvider>
   )
 }

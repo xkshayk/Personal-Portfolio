@@ -7,7 +7,7 @@ const metrics = [
   { label: 'Simulated collision rate', before: 100, after: 15, delta: '−85%' },
 ]
 
-const ResultBars = ({ figLabel }: { figLabel: string }) => {
+const ResultBars = ({ figLabel }: { figLabel?: string }) => {
   const { ref, inView } = useInView<HTMLElement>()
 
   return (
@@ -27,7 +27,7 @@ const ResultBars = ({ figLabel }: { figLabel: string }) => {
         ))}
       </div>
       <figcaption className="mt-5 pt-3 border-t border-rule text-[14px] text-muted">
-        <span className="font-mono text-ink mr-2">{figLabel}</span>
+        {figLabel && <span className="font-mono text-ink mr-2">{figLabel}</span>}
         AutoDRIVE simulation results, indexed to the previous year’s autonomous model (= 100). Lower is better on both.
       </figcaption>
     </figure>
