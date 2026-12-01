@@ -23,8 +23,9 @@ dist-ssr
 *.sln
 *.sw?
 
-# Local Claude Code preview config
+# Local Claude Code & Antigravity config/rules
 .claude/
+.agents/
 
 # Cover letters: personal letters and generated PDFs stay local
 cover-letters/letters/
