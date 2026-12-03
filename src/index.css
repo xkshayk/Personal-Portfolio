@@ -16,6 +16,8 @@
   --sky: linear-gradient(90deg, #06b6d4 0%, #3b82f6 55%, #14b8a6 100%);
   /* left edge of the 70rem page column, for things that bleed past it */
   --gutter: max(24px, calc((100vw - 70rem) / 2 + 24px));
+  /* inset from the screen edge for the nav bar and the hero name */
+  --edge: clamp(24px, 3.2vw, 56px);
   color-scheme: dark;
 }
 
@@ -140,7 +142,7 @@ body {
 .hero-name {
   position: absolute;
   z-index: 10;
-  left: 24px;
+  left: var(--edge);
   bottom: 18%;
 }
 .hero-name .light {
@@ -164,7 +166,7 @@ body {
     left: auto;
     bottom: auto;
     top: 24%;
-    right: var(--gutter);
+    right: var(--edge);
   }
 }
 .cue {
@@ -333,11 +335,6 @@ body {
 }
 
 /* ---- About ---- */
-.portrait-frame {
-  padding: 2px;
-  border-radius: 22px;
-  background: var(--sky);
-}
 .portrait-frame img {
   display: block;
   width: 100%;

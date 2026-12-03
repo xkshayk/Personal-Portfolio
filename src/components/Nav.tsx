@@ -28,7 +28,7 @@ const Nav = ({ solid }: { solid: boolean }) => {
         filled ? 'bg-paper/85 backdrop-blur-md border-rule' : 'border-transparent'
       }`}
     >
-      <nav className="max-w-page mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <nav className="px-[var(--edge)] h-16 flex items-center justify-between gap-4">
         <a href="#top" className="flex items-center gap-3 whitespace-nowrap text-[16px] font-semibold tracking-[-0.01em] text-ink">
           <img src="/fighter-jet-logo.png" alt="" className="hidden min-[420px]:block h-[13px] w-auto invert opacity-90" />
           Akshay Kolwalkar
@@ -61,7 +61,7 @@ const Nav = ({ solid }: { solid: boolean }) => {
       </nav>
 
       {menuOpen && (
-        <ul id="mobile-menu" className="md:hidden max-w-page mx-auto px-6 pb-3">
+        <ul id="mobile-menu" className="md:hidden px-[var(--edge)] pb-3">
           {links.map((l) => (
             <li key={l.href}>
               <a href={l.href} onClick={() => setMenuOpen(false)} className="block py-3 text-[17px] text-ink border-b border-rule">
