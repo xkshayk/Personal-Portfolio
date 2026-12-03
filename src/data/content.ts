@@ -142,7 +142,7 @@ export const projects: Project[] = [
     when: '2025 – now · Toronto',
     subtitle: 'UTAT Space Systems · FINCH mission',
     tileResult: '0.62° final pointing error',
-    tile: { src: '/media/adcs-web-replay.webp', position: '58% 50%' },
+    tile: { src: '/media/adcs-rates.webp', light: true },
     body:
       'Before anyone trusts flight software, the team needs a model of how the spacecraft turns. I built that closed loop in MATLAB/Simulink: orbit, sensors, estimator, controller, four reaction wheels and three magnetorquers, with their torque and momentum limits. The replay below is the exported 6,000-second run, and you can scrub through it to watch the pointing error fall from 96° to under 1°.',
     stats: [
